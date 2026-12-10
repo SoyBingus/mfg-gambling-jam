@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dk1e7taexwy0y"]
 
-[ext_resource type="Script" uid="uid://c7thrvdjm48qx" path="res://Scenes/gameover.gd" id="1_2oltb"]
-[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="1_fg4p2"]
-[ext_resource type="Texture2D" uid="uid://855vmuqqg1lk" path="res://Assets/UI/stop.png" id="2_qpupn"]
+[ext_resource type="Script" uid="uid://c7thrvdjm48qx" path="res://Scenes/GameScenes/gameover.gd" id="1_060fn"]
+[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="2_1s54g"]
+[ext_resource type="Texture2D" uid="uid://855vmuqqg1lk" path="res://Assets/UI/stop.png" id="3_xidua"]
 
 [node name="gameover" type="Control" unique_id=941602912]
 layout_mode = 3
@@ -11,12 +11,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_2oltb")
+script = ExtResource("1_060fn")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=355016929]
 position = Vector2(590, 346)
 scale = Vector2(9.625, 5.859375)
-texture = ExtResource("1_fg4p2")
+texture = ExtResource("2_1s54g")
 
 [node name="Label" type="Label" parent="." unique_id=230312666]
 layout_mode = 1
@@ -34,12 +34,23 @@ text = "UNLUCKY"
 
 [node name="PlayAgain" type="Button" parent="." unique_id=801604516]
 layout_mode = 0
-offset_left = 532.0
-offset_top = 460.0
-offset_right = 652.0
-offset_bottom = 587.0
+offset_left = 533.0
+offset_top = 300.0
+offset_right = 653.0
+offset_bottom = 427.0
 text = "Play Again?"
-icon = ExtResource("2_qpupn")
+icon = ExtResource("3_xidua")
+icon_alignment = 1
+
+[node name="Quit" type="Button" parent="." unique_id=2009774193]
+layout_mode = 0
+offset_left = 533.0
+offset_top = 444.0
+offset_right = 653.0
+offset_bottom = 571.0
+text = "Quit?"
+icon = ExtResource("3_xidua")
 icon_alignment = 1
 
 [connection signal="pressed" from="PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

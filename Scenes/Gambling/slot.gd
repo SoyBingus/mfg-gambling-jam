@@ -7,6 +7,9 @@ signal won
 #### Variables ####
 var roundHealth: int = 0
 var dead: bool = false
+var canReroll = true
+
+@onready var handle = $SlotContainer/Handle
 
 var slotData: Dictionary = {
 		"One": preload("res://Scenes/SlotNumbers/one.tscn"),
@@ -23,9 +26,16 @@ func _ready() -> void:
 	print("Goal coins is: ", GameData.requiredAmount + 50)
 	
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("Space"):
+	# Have to wait for timer to expire before you can reroll again
+	if _event.is_action_pressed("Space") and canReroll:
+		canReroll = false
+		handle.flip_v = 1
+		handle.position = Vector2(-280.0, 240)
+		handle.get_node("Timer").wait_time = 0.5
+		handle.get_node("Timer").start()
+		
 		roundHealth -= 1
-		print(roundHealth)
+		print("Health remaining is: ", roundHealth)
 		
 		# arrayValue is the result of the slot roll now an Array
 		var arrayValue = displayRoll()
@@ -51,10 +61,10 @@ func displayRoll() -> Array:
 		var randomSlot = slotData.keys()[slot - 1]
 		var output = slotData[randomSlot]
 		var scene = output.instantiate()
-		add_child(scene)
+		$SlotContainer.add_child(scene)
 		# Puts the slot icon in its necessary position
-		scene.position = Vector2(-96 + posChange, -84)
-		posChange += 96
+		scene.position = Vector2(-80 + posChange, -60)
+		posChange += 80
 
 	return resultArray
 
@@ -68,12 +78,15 @@ func randRoll():
 # Semi temporary function that will do the math for the final score outcome per turn
 func finalOutput(arrayValue: Array):
 	var intValue = arrayToInt(arrayValue)
+	# Adds in bonusCoins from upgrades
+	intValue += GameData.bonusCoins
 	var finalValue: int = 0
 	# finalValue multiplier is calculated from the value of the dictionary
 	if GameData.slotCombo.has(arrayToString(arrayValue)):
-		finalValue = intValue * GameData.slotCombo[arrayToString(arrayValue)]
+		# Final value is coincount * applicable number combinations + bonusMultiplier
+		finalValue = intValue * GameData.slotCombo[arrayToString(arrayValue)] + GameData.bonusMultiplier
 	else:
-		finalValue = intValue 
+		finalValue = intValue + GameData.bonusMultiplier
 	print("The final role value is: ", finalValue)
 	GameData.coinTotal += finalValue
 	print("Your coins is currently: ", GameData.coinTotal)
@@ -96,7 +109,7 @@ func arrayToString(arrayValue: Array):
 	# Gets each value in the array and adds it to a string
 	for value in arrayValue:
 		strValue += str(value)
-	print(strValue)
+	print("The combination is: ", strValue)
 	return strValue
 	
 # Loads the game over screen when signal detected
@@ -104,7 +117,7 @@ func _on_died() -> void:
 	# Resets stats
 	GameData.requiredAmount = 0
 	GameData.coinTotal = 0
-	get_tree().change_scene_to_file("res://Scenes/gameover.tscn")
+	get_tree().change_scene_to_file("res://Scenes/GameScenes/gameover.tscn")
 
 # Win condition per round, needs to be changed
 func _on_won() -> void:
@@ -113,4 +126,10 @@ func _on_won() -> void:
 	GameData.shopTokens += 20
 	GameData.requiredAmount += 25
 	GameData.coinTotal = 0
-	get_tree().change_scene_to_file("res://Scenes/shop.tscn")
+	get_tree().change_scene_to_file("res://Scenes/GameScenes/shop.tscn")
+
+
+func _on_handle_timer_timeout() -> void:
+	canReroll = true
+	handle.flip_v = 0
+	handle.position = Vector2(-280.0, -43)

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://csgq3lmnlco35"]
+
+[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="1_5hnvv"]
+[ext_resource type="Script" uid="uid://bst75x3uuaiel" path="res://Scenes/GameScenes/mainmenu.gd" id="1_hpe8f"]
+
+[node name="mainmenu" type="Control" unique_id=1795089016]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hpe8f")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1368562249]
+position = Vector2(590, 346)
+scale = Vector2(9.625, 5.859375)
+texture = ExtResource("1_5hnvv")
+
+[node name="Button" type="Button" parent="." unique_id=1742455912]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.518
+anchor_top = 0.54300004
+anchor_right = 0.518
+anchor_bottom = 0.54300004
+offset_left = -41.236023
+offset_top = -43.364014
+offset_right = 40.263977
+offset_bottom = 43.135986
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

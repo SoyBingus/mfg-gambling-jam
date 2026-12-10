@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c7wjmm4hro81u"]
 
-[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="1_2shtd"]
-[ext_resource type="Script" uid="uid://4hrj48a1qca" path="res://Scenes/shop.gd" id="1_io27d"]
-[ext_resource type="Texture2D" uid="uid://855vmuqqg1lk" path="res://Assets/UI/stop.png" id="2_io27d"]
+[ext_resource type="Script" uid="uid://4hrj48a1qca" path="res://Scenes/GameScenes/shop.gd" id="1_iq5i0"]
+[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="2_l75id"]
+[ext_resource type="Texture2D" uid="uid://855vmuqqg1lk" path="res://Assets/UI/stop.png" id="3_1x6pe"]
 
 [node name="Shop" type="Control" unique_id=774865569]
 layout_mode = 3
@@ -11,12 +11,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_io27d")
+script = ExtResource("1_iq5i0")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1861339698]
 position = Vector2(590, 346)
 scale = Vector2(9.625, 5.859375)
-texture = ExtResource("1_2shtd")
+texture = ExtResource("2_l75id")
 
 [node name="temp" type="Button" parent="." unique_id=1612261442]
 layout_mode = 1
@@ -32,7 +32,7 @@ offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Poop"
-icon = ExtResource("2_io27d")
+icon = ExtResource("3_1x6pe")
 icon_alignment = 1
 
 [node name="Label" type="Label" parent="." unique_id=968068535]
@@ -49,20 +49,27 @@ offset_bottom = 11.519997
 grow_horizontal = 2
 text = "SHOP"
 
-[node name="PurchaseContainer" type="Node" parent="." unique_id=1895784372]
+[node name="PurchaseContainer" type="VBoxContainer" parent="." unique_id=800231111]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.27
+anchor_bottom = 1.0
+offset_right = -0.040008545
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Purchase3" type="Button" parent="PurchaseContainer" unique_id=2042402679]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Purchase2" type="Button" parent="PurchaseContainer" unique_id=994545948]
+layout_mode = 2
 
 [node name="Purchase1" type="Button" parent="PurchaseContainer" unique_id=152137378]
-anchors_preset = -1
-anchor_left = 0.165
-anchor_top = 0.49800003
-anchor_right = 0.165
-anchor_bottom = 0.49800003
-offset_left = -64.58
-offset_top = -27.70401
-offset_right = 65.42
-offset_bottom = 28.29599
-grow_horizontal = 2
-text = "Health Upgrade"
+layout_mode = 2
 
 [connection signal="pressed" from="temp" to="." method="_on_temp_pressed"]
+[connection signal="pressed" from="PurchaseContainer/Purchase3" to="." method="_on_purchase_3_pressed"]
+[connection signal="pressed" from="PurchaseContainer/Purchase2" to="." method="_on_purchase_2_pressed"]
 [connection signal="pressed" from="PurchaseContainer/Purchase1" to="." method="_on_purchase_1_pressed"]

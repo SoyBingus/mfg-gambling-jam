@@ -3,5 +3,5 @@
 [ext_resource type="Texture2D" uid="uid://ctfpmpky3e6lu" path="res://Assets/SlotMachine/Icons/Seven.png" id="1_7wdeq"]
 
 [node name="Seven" type="Sprite2D" unique_id=1976641600]
-scale = Vector2(12, 12)
+scale = Vector2(10, 10)
 texture = ExtResource("1_7wdeq")

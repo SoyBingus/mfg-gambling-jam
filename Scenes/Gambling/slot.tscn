@@ -3,18 +3,32 @@
 [ext_resource type="Texture2D" uid="uid://clymvq85hm0kc" path="res://Assets/SlotMachine/Exterior.png" id="1_ognjv"]
 [ext_resource type="Script" uid="uid://cdl4h18p4dro6" path="res://Scenes/Gambling/slot.gd" id="1_svyh7"]
 [ext_resource type="Texture2D" uid="uid://bs1i08yxsl35e" path="res://Assets/SlotMachine/Handle.png" id="2_5hii6"]
+[ext_resource type="Texture2D" uid="uid://bvo6jlj44row3" path="res://Assets/SlotMachine/BG.png" id="2_x4rbc"]
 
 [node name="Slot" type="Node2D" unique_id=2078107398]
 script = ExtResource("1_svyh7")
 
-[node name="Exterior" type="Sprite2D" parent="." unique_id=1597754314]
-scale = Vector2(12, 12)
-texture = ExtResource("1_ognjv")
+[node name="Camera2D" type="Camera2D" parent="." unique_id=924814654]
 
-[node name="Handle" type="Sprite2D" parent="." unique_id=972493207]
-position = Vector2(-336, -45)
-scale = Vector2(12, 12)
+[node name="BG" type="Sprite2D" parent="." unique_id=322057954]
+position = Vector2(0, -62.99)
+scale = Vector2(20, 18.235)
+texture = ExtResource("2_x4rbc")
+
+[node name="SlotContainer" type="Node" parent="." unique_id=584437819]
+
+[node name="Handle" type="Sprite2D" parent="SlotContainer" unique_id=972493207]
+position = Vector2(-280, -43)
+scale = Vector2(10, 10)
 texture = ExtResource("2_5hii6")
+
+[node name="Timer" type="Timer" parent="SlotContainer/Handle" unique_id=1318436370]
+
+[node name="Exterior" type="Sprite2D" parent="SlotContainer" unique_id=1597754314]
+position = Vector2(0, 10)
+scale = Vector2(10, 10)
+texture = ExtResource("1_ognjv")
 
 [connection signal="died" from="." to="." method="_on_died"]
 [connection signal="won" from="." to="." method="_on_won"]
+[connection signal="timeout" from="SlotContainer/Handle/Timer" to="." method="_on_handle_timer_timeout"]

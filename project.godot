@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MFG Gambling Jam"
-run/main_scene="uid://dc12rw8qb01g4"
+run/main_scene="uid://csgq3lmnlco35"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
