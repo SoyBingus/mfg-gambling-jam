@@ -1,3 +1,30 @@
-# Godot 4+ specific ignores
+# Godot 4+ cache and imported assets (regenerated automatically)
 .godot/
-/android/
+.nomedia
+
+# Godot-specific
+export_credentials.cfg
+*.tmp
+*.translation
+
+# Mono/C# (harmless if you only use GDScript)
+.mono/
+data_*/
+mono_crash.*.json
+
+# Builds and exports (upload these to itch.io, not git)
+builds/
+export/
+*.exe
+*.zip
+*.apk
+*.aab
+*.x86_64
+*.dmg
+*.pck
+
+# Editor and OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
