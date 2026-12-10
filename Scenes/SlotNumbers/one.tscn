@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ltke2j2yvmv8"]
+
+[ext_resource type="Texture2D" uid="uid://cqvfo36xpqfjp" path="res://Assets/SlotMachine/Icons/One.png" id="1_mmslc"]
+
+[node name="One" type="Sprite2D" unique_id=1611504564]
+scale = Vector2(12, 12)
+texture = ExtResource("1_mmslc")

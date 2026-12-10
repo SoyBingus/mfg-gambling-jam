@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://mybkn4a6413s"]
+
+[ext_resource type="Texture2D" uid="uid://8oxpl8r3piaq" path="res://Assets/SlotMachine/Icons/Four.png" id="1_k81yj"]
+
+[node name="Four" type="Sprite2D" unique_id=2109354059]
+scale = Vector2(12, 12)
+texture = ExtResource("1_k81yj")

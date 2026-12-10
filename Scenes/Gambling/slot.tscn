@@ -1,5 +1,20 @@
 [gd_scene format=3 uid="uid://liilq4iwy1d6"]
 
+[ext_resource type="Texture2D" uid="uid://clymvq85hm0kc" path="res://Assets/SlotMachine/Exterior.png" id="1_ognjv"]
+[ext_resource type="Script" uid="uid://cdl4h18p4dro6" path="res://Scenes/Gambling/slot.gd" id="1_svyh7"]
+[ext_resource type="Texture2D" uid="uid://bs1i08yxsl35e" path="res://Assets/SlotMachine/Handle.png" id="2_5hii6"]
+
 [node name="Slot" type="Node2D" unique_id=2078107398]
+script = ExtResource("1_svyh7")
 
 [node name="Exterior" type="Sprite2D" parent="." unique_id=1597754314]
+scale = Vector2(12, 12)
+texture = ExtResource("1_ognjv")
+
+[node name="Handle" type="Sprite2D" parent="." unique_id=972493207]
+position = Vector2(-336, -45)
+scale = Vector2(12, 12)
+texture = ExtResource("2_5hii6")
+
+[connection signal="died" from="." to="." method="_on_died"]
+[connection signal="won" from="." to="." method="_on_won"]

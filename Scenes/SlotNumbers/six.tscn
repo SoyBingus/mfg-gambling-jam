@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ch3a0q6xgeedr"]
+
+[ext_resource type="Texture2D" uid="uid://cyyso7mh27d68" path="res://Assets/SlotMachine/Icons/Six.png" id="1_ian2a"]
+
+[node name="Six" type="Sprite2D" unique_id=734866896]
+scale = Vector2(12, 12)
+texture = ExtResource("1_ian2a")

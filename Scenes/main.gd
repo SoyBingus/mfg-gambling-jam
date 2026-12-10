@@ -1,6 +1,9 @@
 extends Node2D
 
-var slotMachine = preload("res://Scenes/Gambling/slot.tscn")
+var slotMachine = preload("res://Scenes/Gambling/slot.tscn").instantiate()
+
 
 func _ready() -> void:
-	slotMachine.instantiate()
+	var machine = slotMachine
+	add_child(machine)
+	machine.position = Vector2(13, 13)
