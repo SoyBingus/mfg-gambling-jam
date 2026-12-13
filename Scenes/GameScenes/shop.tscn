@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c7wjmm4hro81u"]
 
 [ext_resource type="Script" uid="uid://4hrj48a1qca" path="res://Scenes/GameScenes/shop.gd" id="1_iq5i0"]
-[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="2_l75id"]
-[ext_resource type="Texture2D" uid="uid://855vmuqqg1lk" path="res://Assets/UI/stop.png" id="3_1x6pe"]
+[ext_resource type="Texture2D" uid="uid://bh861aub80x6l" path="res://Assets/Shop/ShopTable.png" id="2_l75id"]
+[ext_resource type="Texture2D" uid="uid://m4416ubhxvbh" path="res://Assets/SlotMachine/displayBG.png" id="3_1x6pe"]
+[ext_resource type="Texture2D" uid="uid://bw1t5nowylkqy" path="res://Assets/Shop/ShopTile.png" id="4_l75id"]
+[ext_resource type="AudioStream" uid="uid://cvs0jn4js6i2c" path="res://Assets/SFX/cashChing.mp3" id="5_1x6pe"]
 
 [node name="Shop" type="Control" unique_id=774865569]
 layout_mode = 3
@@ -13,63 +15,222 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iq5i0")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1861339698]
-position = Vector2(590, 346)
-scale = Vector2(9.625, 5.859375)
+[node name="BG" type="TextureRect" parent="." unique_id=572186837]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_l75id")
+
+[node name="TextureRect2" type="TextureRect" parent="BG" unique_id=95064337]
+layout_mode = 0
+offset_left = 789.265
+offset_top = 28.52
+offset_right = 873.65
+offset_bottom = 115.150024
+texture = ExtResource("3_1x6pe")
 
 [node name="temp" type="Button" parent="." unique_id=1612261442]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = 4.0
+anchors_preset = -1
+anchor_left = 0.78300005
+anchor_top = 0.194
+anchor_right = 0.92800003
+anchor_bottom = 0.441
+offset_left = -0.016052246
+offset_top = 0.28799438
+offset_right = -0.056030273
+offset_bottom = 0.23199463
 grow_horizontal = 2
 grow_vertical = 2
-text = "Poop"
-icon = ExtResource("3_1x6pe")
+text = "Next Round"
 icon_alignment = 1
 
 [node name="Label" type="Label" parent="." unique_id=968068535]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.51100004
-anchor_top = 0.135
-anchor_right = 0.51100004
-anchor_bottom = 0.135
-offset_left = -21.672058
-offset_top = -11.480003
-offset_right = 21.327942
-offset_bottom = 11.519997
+anchor_left = 0.48200002
+anchor_top = 0.33800003
+anchor_right = 0.52000004
+anchor_bottom = 0.41200003
+offset_left = -0.2640381
+offset_top = -0.024017334
+offset_right = -0.040039063
+offset_bottom = 0.023986816
 grow_horizontal = 2
 text = "SHOP"
 
-[node name="PurchaseContainer" type="VBoxContainer" parent="." unique_id=800231111]
+[node name="PurchaseContainer" type="HBoxContainer" parent="." unique_id=868154135]
 layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.27
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -0.040008545
+offset_top = -400.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 alignment = 1
 
-[node name="Purchase3" type="Button" parent="PurchaseContainer" unique_id=2042402679]
+[node name="P1Table" type="TextureRect" parent="PurchaseContainer" unique_id=1292709737]
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
+texture = ExtResource("4_l75id")
+
+[node name="Purchase1" type="Button" parent="PurchaseContainer/P1Table" unique_id=152137378]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 105.0
+offset_right = 221.0
+offset_bottom = 139.0
+
+[node name="Cost" type="Label" parent="PurchaseContainer/P1Table" unique_id=1911602707]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78000003
+anchor_top = 0.268
+anchor_right = 0.874
+anchor_bottom = 0.34500003
+offset_top = -0.20000458
+offset_right = 0.1000061
+offset_bottom = -1.5258789e-05
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Desc" type="Label" parent="PurchaseContainer/P1Table" unique_id=785288729]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.171
+anchor_top = 0.48200002
+anchor_right = 0.82900006
+anchor_bottom = 0.67
+offset_left = 0.14999771
+offset_top = 0.19999695
+offset_right = -0.15002441
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="P2Table" type="TextureRect" parent="PurchaseContainer" unique_id=591456613]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+texture = ExtResource("4_l75id")
+
+[node name="Purchase2" type="Button" parent="PurchaseContainer/P2Table" unique_id=994545948]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.619
+anchor_bottom = 0.33900002
+offset_left = 43.0
+offset_top = 105.0
+offset_right = 3.3499908
+offset_bottom = 3.399994
+
+[node name="Cost" type="Label" parent="PurchaseContainer/P2Table" unique_id=997215915]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78000003
+anchor_top = 0.26500002
+anchor_right = 0.874
+anchor_bottom = 0.34500003
+offset_right = 0.1000061
+offset_bottom = -1.5258789e-05
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Desc" type="Label" parent="PurchaseContainer/P2Table" unique_id=393293140]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17400001
+anchor_top = 0.48200002
+anchor_right = 0.83100003
+anchor_bottom = 0.68500006
+offset_left = 0.09999466
+offset_top = 0.19999695
+offset_right = 0.1499939
+offset_bottom = -3.0517578e-05
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="P3Table" type="TextureRect" parent="PurchaseContainer" unique_id=875574805]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+texture = ExtResource("4_l75id")
+
+[node name="Purchase3" type="Button" parent="PurchaseContainer/P3Table" unique_id=2042402679]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.120000005
+anchor_top = 0.26000002
+anchor_right = 0.62600005
+anchor_bottom = 0.342
+offset_left = 1.0
+offset_top = 0.9999924
+offset_right = 0.89997864
+offset_bottom = 1.199997
 size_flags_vertical = 4
 
-[node name="Purchase2" type="Button" parent="PurchaseContainer" unique_id=994545948]
+[node name="Cost" type="Label" parent="PurchaseContainer/P3Table" unique_id=996878981]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78300005
+anchor_top = 0.26500002
+anchor_right = 0.874
+anchor_bottom = 0.342
+offset_left = -0.05001831
+offset_right = 0.1000061
+offset_bottom = 0.19999695
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Desc" type="Label" parent="PurchaseContainer/P3Table" unique_id=79353858]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.17400001
+anchor_top = 0.485
+anchor_right = 0.82900006
+anchor_bottom = 0.68200004
+offset_left = 0.09999466
+offset_right = -0.15002441
+offset_bottom = 0.19998169
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StatContainer" type="HBoxContainer" parent="." unique_id=2042319853]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.68200004
+anchor_right = 1.0
+anchor_bottom = 0.17300001
+offset_left = 0.3359375
+offset_bottom = -0.104003906
+grow_horizontal = 0
+
+[node name="TextureRect" type="TextureRect" parent="StatContainer" unique_id=1165249303]
 layout_mode = 2
 
-[node name="Purchase1" type="Button" parent="PurchaseContainer" unique_id=152137378]
+[node name="Money" type="Label" parent="StatContainer" unique_id=181681884]
 layout_mode = 2
+
+[node name="CashChing" type="AudioStreamPlayer2D" parent="." unique_id=1764021865]
+stream = ExtResource("5_1x6pe")
+
+[node name="Message" type="Label" parent="." unique_id=1874927409]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.47200003
+anchor_top = 0.41500002
+anchor_right = 0.55200005
+anchor_bottom = 0.44900003
+offset_left = 0.25598145
+offset_top = 0.07998657
+offset_right = 0.095947266
+offset_bottom = 0.047973633
 
 [connection signal="pressed" from="temp" to="." method="_on_temp_pressed"]
-[connection signal="pressed" from="PurchaseContainer/Purchase3" to="." method="_on_purchase_3_pressed"]
-[connection signal="pressed" from="PurchaseContainer/Purchase2" to="." method="_on_purchase_2_pressed"]
-[connection signal="pressed" from="PurchaseContainer/Purchase1" to="." method="_on_purchase_1_pressed"]
+[connection signal="pressed" from="PurchaseContainer/P1Table/Purchase1" to="." method="_on_purchase_1_pressed"]
+[connection signal="pressed" from="PurchaseContainer/P2Table/Purchase2" to="." method="_on_purchase_2_pressed"]
+[connection signal="pressed" from="PurchaseContainer/P3Table/Purchase3" to="." method="_on_purchase_3_pressed"]

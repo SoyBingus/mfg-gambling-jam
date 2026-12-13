@@ -4,21 +4,86 @@
 [ext_resource type="Script" uid="uid://cdl4h18p4dro6" path="res://Scenes/Gambling/slot.gd" id="1_svyh7"]
 [ext_resource type="Texture2D" uid="uid://bs1i08yxsl35e" path="res://Assets/SlotMachine/Handle.png" id="2_5hii6"]
 [ext_resource type="Texture2D" uid="uid://bvo6jlj44row3" path="res://Assets/SlotMachine/BG.png" id="2_x4rbc"]
+[ext_resource type="Texture2D" uid="uid://d17mf3otiei0f" path="res://Assets/Gran/GranBox.png" id="5_x4rbc"]
+[ext_resource type="Texture2D" uid="uid://27fek2d1cfv4" path="res://Assets/Gran/GranNormal.png" id="6_y3bia"]
+[ext_resource type="Texture2D" uid="uid://dwo0rt2enkeba" path="res://Assets/SlotMachine/Icons/SlotRoll-Sheet.png" id="7_jb7kw"]
+[ext_resource type="AudioStream" uid="uid://csynblue4myxh" path="res://Assets/SFX/handlePull.wav" id="8_0yuir"]
+[ext_resource type="Texture2D" uid="uid://m4416ubhxvbh" path="res://Assets/SlotMachine/displayBG.png" id="8_7huol"]
+[ext_resource type="AudioStream" uid="uid://bknr77qiwq0c4" path="res://Assets/SFX/slotBeep.wav" id="9_v07pu"]
+[ext_resource type="AudioStream" uid="uid://d2p1q542rfi82" path="res://Assets/SFX/slotFinish.wav" id="10_7huol"]
+[ext_resource type="AudioStream" uid="uid://vmtevsgmoy0u" path="res://Assets/SFX/pickupCoin.wav" id="12_qqqfq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0yuir"]
+atlas = ExtResource("7_jb7kw")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wpn37"]
+atlas = ExtResource("7_jb7kw")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v07pu"]
+atlas = ExtResource("7_jb7kw")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7huol"]
+atlas = ExtResource("7_jb7kw")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqqfq"]
+atlas = ExtResource("7_jb7kw")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wd5ij"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0yuir")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpn37")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v07pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7huol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qqqfq")
+}],
+"loop": 1,
+"name": &"slot_roll",
+"speed": 5.0
+}]
+
+[sub_resource type="Theme" id="Theme_wd5ij"]
 
 [node name="Slot" type="Node2D" unique_id=2078107398]
 script = ExtResource("1_svyh7")
 
+[node name="SlotAnimation" type="AnimatedSprite2D" parent="." unique_id=1929840381]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_wd5ij")
+animation = &"slot_roll"
+frame_progress = 0.07387529
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=924814654]
+position = Vector2(-179.44, 0)
 
 [node name="BG" type="Sprite2D" parent="." unique_id=322057954]
-position = Vector2(0, -62.99)
+position = Vector2(-182, -255.00002)
 scale = Vector2(20, 18.235)
 texture = ExtResource("2_x4rbc")
 
-[node name="SlotContainer" type="Node" parent="." unique_id=584437819]
+[node name="SlotContainer" type="Node2D" parent="." unique_id=932788240]
 
 [node name="Handle" type="Sprite2D" parent="SlotContainer" unique_id=972493207]
-position = Vector2(-280, -43)
+position = Vector2(-290, -41)
 scale = Vector2(10, 10)
 texture = ExtResource("2_5hii6")
 
@@ -29,6 +94,140 @@ position = Vector2(0, 10)
 scale = Vector2(10, 10)
 texture = ExtResource("1_ognjv")
 
+[node name="Control" type="Control" parent="." unique_id=642589577]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_wd5ij")
+
+[node name="GranBox" type="TextureRect" parent="Control" unique_id=2050811804]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -18.1
+anchor_top = -9.625
+anchor_right = -7.675
+anchor_bottom = 1.1500001
+texture = ExtResource("5_x4rbc")
+
+[node name="Gran" type="TextureRect" parent="Control/GranBox" unique_id=1044309468]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.141
+anchor_top = -0.044000003
+anchor_right = 0.94200003
+anchor_bottom = 0.79800004
+offset_left = 0.20299911
+offset_top = -0.035999298
+offset_right = 0.18597412
+offset_bottom = 0.0619812
+texture = ExtResource("6_y3bia")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=940007258]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1960918093]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1233749061]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35000002
+anchor_top = -7.4750004
+anchor_right = 7.05
+anchor_bottom = 0.8
+texture = ExtResource("8_7huol")
+
+[node name="CalcBox" type="VBoxContainer" parent="CanvasLayer/Control" unique_id=2018980208]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.4250001
+anchor_top = -6.025
+anchor_right = 8.925
+anchor_bottom = -0.90000004
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Control" unique_id=594252553]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 7.1250005
+anchor_top = -4.875
+anchor_right = 10.900001
+anchor_bottom = -1.35
+offset_left = -3.0517578e-05
+offset_right = -3.0517578e-05
+texture = ExtResource("8_7huol")
+
+[node name="GoalLabel" type="Label" parent="CanvasLayer/Control" unique_id=1358069263]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 7.8250003
+anchor_top = -4.0
+anchor_right = 10.700001
+anchor_bottom = -1.7500001
+offset_right = -3.0517578e-05
+
+[node name="AudioContainer" type="Node2D" parent="." unique_id=2046991316]
+
+[node name="HandlePull" type="AudioStreamPlayer2D" parent="AudioContainer" unique_id=1778284211]
+stream = ExtResource("8_0yuir")
+
+[node name="SlotBeep" type="AudioStreamPlayer2D" parent="AudioContainer" unique_id=2120231985]
+stream = ExtResource("9_v07pu")
+
+[node name="SlotFinish" type="AudioStreamPlayer2D" parent="AudioContainer" unique_id=1555713383]
+stream = ExtResource("10_7huol")
+
+[node name="CalcTick" type="AudioStreamPlayer2D" parent="AudioContainer" unique_id=68078537]
+stream = ExtResource("12_qqqfq")
+
+[node name="WinSound" type="AudioStreamPlayer2D" parent="AudioContainer" unique_id=2060780459]
+
+[node name="WinScreen" type="CanvasLayer" parent="." unique_id=1391184238]
+visible = false
+
+[node name="Control" type="Control" parent="WinScreen" unique_id=825470770]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="WinScreen/Control" unique_id=2006546757]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.37413925, 0.37413928, 0.37413922, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="WinScreen/Control" unique_id=2091740211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WinScreen/Control/CenterContainer" unique_id=1766082363]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="WinScreen/Control/CenterContainer/VBoxContainer" unique_id=1712086697]
+layout_mode = 2
+text = "Round Complete"
+
+[node name="Button" type="Button" parent="WinScreen/Control/CenterContainer/VBoxContainer" unique_id=1391245157]
+layout_mode = 2
+text = "Go To Shop"
+
 [connection signal="died" from="." to="." method="_on_died"]
 [connection signal="won" from="." to="." method="_on_won"]
 [connection signal="timeout" from="SlotContainer/Handle/Timer" to="." method="_on_handle_timer_timeout"]
+[connection signal="pressed" from="WinScreen/Control/CenterContainer/VBoxContainer/Button" to="." method="_on_shop_button_pressed"]

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dk1e7taexwy0y"]
 
 [ext_resource type="Script" uid="uid://c7thrvdjm48qx" path="res://Scenes/GameScenes/gameover.gd" id="1_060fn"]
-[ext_resource type="Texture2D" uid="uid://dq7pmvhdong1b" path="res://icon.svg" id="2_1s54g"]
+[ext_resource type="Texture2D" uid="uid://bvo6jlj44row3" path="res://Assets/SlotMachine/BG.png" id="2_xidua"]
+[ext_resource type="Texture2D" uid="uid://ihyel5c3r0qc" path="res://Assets/GranDown.png" id="3_060fn"]
+[ext_resource type="Texture2D" uid="uid://clymvq85hm0kc" path="res://Assets/SlotMachine/Exterior.png" id="3_u561r"]
 [ext_resource type="Texture2D" uid="uid://855vmuqqg1lk" path="res://Assets/UI/stop.png" id="3_xidua"]
 
 [node name="gameover" type="Control" unique_id=941602912]
@@ -13,10 +15,43 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_060fn")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=355016929]
-position = Vector2(590, 346)
-scale = Vector2(9.625, 5.859375)
-texture = ExtResource("2_1s54g")
+[node name="IMG" type="Control" parent="." unique_id=130044650]
+anchors_preset = 0
+offset_left = 431.0
+offset_top = 222.0
+offset_right = 471.0
+offset_bottom = 262.0
+
+[node name="BG" type="TextureRect" parent="IMG" unique_id=558780135]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -10.775001
+anchor_top = -7.5000005
+anchor_right = 18.125
+anchor_bottom = 14.575001
+offset_left = 3.0517578e-05
+offset_top = 3.0517578e-05
+texture = ExtResource("2_xidua")
+
+[node name="Slot" type="TextureRect" parent="IMG" unique_id=1732990159]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.6750001
+anchor_top = 3.7250001
+anchor_right = 6.2250004
+anchor_bottom = 7.7000003
+offset_right = -1.5258789e-05
+texture = ExtResource("3_u561r")
+
+[node name="Gran" type="TextureRect" parent="IMG" unique_id=1627529532]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.625
+anchor_top = 4.375
+anchor_right = 7.3750005
+anchor_bottom = 10.35
+offset_right = -3.0517578e-05
+texture = ExtResource("3_060fn")
 
 [node name="Label" type="Label" parent="." unique_id=230312666]
 layout_mode = 1
@@ -34,20 +69,20 @@ text = "UNLUCKY"
 
 [node name="PlayAgain" type="Button" parent="." unique_id=801604516]
 layout_mode = 0
-offset_left = 533.0
-offset_top = 300.0
-offset_right = 653.0
-offset_bottom = 427.0
+offset_left = 376.0
+offset_top = 204.0
+offset_right = 496.0
+offset_bottom = 331.0
 text = "Play Again?"
 icon = ExtResource("3_xidua")
 icon_alignment = 1
 
 [node name="Quit" type="Button" parent="." unique_id=2009774193]
 layout_mode = 0
-offset_left = 533.0
-offset_top = 444.0
-offset_right = 653.0
-offset_bottom = 571.0
+offset_left = 682.0
+offset_top = 206.0
+offset_right = 802.0
+offset_bottom = 333.0
 text = "Quit?"
 icon = ExtResource("3_xidua")
 icon_alignment = 1

@@ -13,16 +13,21 @@ config_version=5
 config/name="MFG Gambling Jam"
 run/main_scene="uid://csgq3lmnlco35"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://ihyel5c3r0qc"
 
 [autoload]
 
 GameData="*uid://caxud2pur6e6p"
+SceneFader="*uid://copsqaalar82d"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom="res://Assets/Globals/clean_dark.tres"
+theme/custom_font="uid://cqnlrsap5r5rf"
 
 [input]
 
